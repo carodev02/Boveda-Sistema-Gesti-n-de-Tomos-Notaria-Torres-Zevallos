@@ -1,2 +1,25 @@
 .notificationRoot{position:relative}.notificationButton{position:relative}.notificationButton>i{position:absolute;right:3px;top:2px;width:7px;height:7px;border-radius:50%;background:var(--danger);border:2px solid white}.notificationPopover{position:absolute;z-index:30;right:-8px;top:calc(100% + 9px);width:min(340px,calc(100vw - 24px));max-height:390px;background:white;border:1px solid var(--border);border-radius:15px;box-shadow:0 12px 35px rgba(42,34,18,.18);overflow:hidden}.notificationPopover:before{content:'';position:absolute;right:18px;top:-6px;width:10px;height:10px;background:white;border-left:1px solid var(--border);border-top:1px solid var(--border);transform:rotate(45deg)}.notificationPopover header{height:auto;min-height:57px;padding:12px 14px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}.notificationPopover header>div{display:flex;flex-direction:column}.notificationPopover header b{font-size:13px;color:var(--title)}.notificationPopover header span{font-size:9px;color:var(--muted);margin-top:2px}.notificationPopover header button{border:0;background:transparent;color:var(--gold);font-size:10px;padding:5px}.notificationList{max-height:330px;overflow:auto;padding:5px}.notificationList>p{padding:25px 12px;text-align:center;font-size:11px;color:var(--muted)}.notificationItem{display:grid;grid-template-columns:32px 1fr;gap:9px;padding:10px;border-radius:10px}.notificationItem:hover{background:var(--ivory)}.notificationItem>span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#eef8f2;color:var(--success)}.notificationItem.export>span{background:#fbf2d8;color:#a77e16}.notificationItem.delete>span{background:#fff0f0;color:var(--danger)}.notificationItem.password>span{background:#eef2ff;color:#5267a8}.notificationItem svg{width:14px;height:14px}.notificationItem div{min-width:0}.notificationItem b{display:block;font-size:11px;color:var(--title)}.notificationItem p{font-size:10px;line-height:1.35;margin:2px 0;color:var(--text);overflow-wrap:anywhere}.notificationItem small{font-size:8px;color:var(--muted)}
 @media(max-width:850px){.notificationButton{display:grid!important}.notificationPopover{position:fixed;right:12px;top:56px;width:min(340px,calc(100vw - 24px))}}
+
+/* Scrollbar visible y avisos breves en cada operación registrada. */
+.notificationList{overflow-y:scroll;scrollbar-width:auto;scrollbar-color:#a89050 #f1eee5;scrollbar-gutter:stable;overscroll-behavior:contain;}
+.notificationList::-webkit-scrollbar{width:11px;}
+.notificationList::-webkit-scrollbar-track{background:#f1eee5;border-radius:8px;}
+.notificationList::-webkit-scrollbar-thumb{background:#a89050;border:2px solid #f1eee5;border-radius:8px;}
+.notificationList::-webkit-scrollbar-thumb:hover{background:#866b2d;}
+.notificationToasts{position:fixed;z-index:10000;top:calc(var(--topbar) + 12px);right:22px;width:min(360px,calc(100vw - 28px));display:grid;gap:8px;pointer-events:none;}
+.notificationToast{display:grid;grid-template-columns:30px minmax(0,1fr);align-items:center;gap:10px;padding:11px 13px;background:#fff;border:1px solid var(--border);border-radius:12px;box-shadow:0 8px 24px rgba(42,34,18,.18);opacity:0;transform:translateY(-5px);transition:opacity .7s ease,transform .7s ease;}
+.notificationToast.visible{opacity:1;transform:translateY(0);}
+.notificationToast.fading{opacity:0;transform:translateY(-5px);}
+.notificationToast>span{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#eef8f2;color:var(--success);}
+.notificationToast.export>span{background:#fbf2d8;color:#a77e16;}
+.notificationToast.delete>span{background:#fff0f0;color:var(--danger);}
+.notificationToast.password>span{background:#eef2ff;color:#5267a8;}
+.notificationToast svg{width:14px;height:14px;}
+.notificationToast b{display:block;font-size:11px;color:var(--title);}
+.notificationToast p{margin-top:2px;font-size:10px;line-height:1.35;color:var(--text);overflow-wrap:anywhere;}
+@media(prefers-reduced-motion:reduce){.notificationToast{transition:none;}}
+
+/* Mantiene el desplazamiento del historial sin dibujar una barra visible. */
+.notificationList{overflow-y:auto;scrollbar-width:none;scrollbar-color:transparent transparent;scrollbar-gutter:auto;}
+.notificationList::-webkit-scrollbar{display:none;width:0;height:0;}

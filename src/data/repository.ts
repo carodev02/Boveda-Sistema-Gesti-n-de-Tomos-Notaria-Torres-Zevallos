@@ -19,7 +19,7 @@ export async function getDocuments(includeDeleted=false){return listRemote(inclu
 export async function getDocument(id:number|string,backendId?:string){if(backendId)return getRemote(backendId);if(typeof id==='string'&&!/^\d+$/.test(id))return getRemote(id);const rows=await listRemote();const found=rows.find(row=>row.id===Number(id));return found??getRemote(String(id))}
 export async function saveDocument(document:DocumentRecord){return document.source==='future-import'?uploadImportAndConfirm(document):uploadAndConfirm(document)}
 export async function updateDocument(document:DocumentRecord){if(document.backendId)return document;return saveDocument(document)}
-export async function documentUrl(document:DocumentRecord){const file=document.backendId?await downloadRemote(document.backendId):document.file;return URL.createObjectURL(file)}
+export async function documentUrl(document:DocumentRecord,onProgress?:(loaded:number,total?:number)=>void){const file=document.backendId?await downloadRemote(document.backendId,onProgress):document.file;return URL.createObjectURL(file)}
 
 
 

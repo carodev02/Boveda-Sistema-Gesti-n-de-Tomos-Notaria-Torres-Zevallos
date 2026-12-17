@@ -8,3 +8,4 @@
 .documentsTable .documentActionsDropdown button svg{width:16px;height:16px;flex:none}
 .attentionJobList{padding:15px;margin-bottom:12px}.attentionJobList h3{font-size:13px;margin-bottom:10px}.attentionJobList>p{font-size:11px;color:var(--muted)}.attentionJobList article{display:flex;align-items:center;gap:8px;padding:10px 0;border-top:1px solid var(--border)}.attentionJobList article>div{flex:1;min-width:0;display:grid;gap:3px}.attentionJobList b{font-size:11px;overflow-wrap:anywhere}.attentionJobList small{font-size:10px;color:var(--muted)}.attentionJobList .btn{font-size:10px;white-space:nowrap}
 .documentDeleteModal .permanentDeleteNotice{color:#9b2c28;background:#fff1f0;border:1px solid #f0b8b4;border-radius:10px;padding:10px;margin-top:10px}
+.documentActionsDropdownPortal{position:fixed;right:auto;bottom:auto;z-index:1000;width:180px;max-width:calc(100vw - 16px);}

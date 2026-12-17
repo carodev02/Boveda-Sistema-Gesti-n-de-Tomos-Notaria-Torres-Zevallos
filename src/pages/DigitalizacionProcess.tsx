@@ -390,7 +390,7 @@ export function DigitalizacionProcess() {
     setPhase("config");
   }
   return (
-    <div className="page-content digitPage">
+    <div className={`page-content digitPage ${phase === "preview" ? "digitPagePreview" : ""}`}>
       <WorkflowSteps phase={phase} mode={mode} />
       <div
         className="documentMode centerMode"

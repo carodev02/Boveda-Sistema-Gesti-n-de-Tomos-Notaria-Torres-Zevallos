@@ -1,7 +1,7 @@
 import {useCallback,useEffect,useState} from 'react';
 import {getDocuments,type DocumentRecord} from '../data/repository';
 
-const newestFirst=(records:DocumentRecord[])=>records.sort((a,b)=>new Date(b.fechaRegistro).getTime()-new Date(a.fechaRegistro).getTime());
+const newestFirst=(records:DocumentRecord[])=>[...records].sort((a,b)=>new Date(b.fechaRegistro).getTime()-new Date(a.fechaRegistro).getTime());
 export function useDocuments(includeDeleted=false){
  const [documents,setDocuments]=useState<DocumentRecord[]>([]);const [loading,setLoading]=useState(true);const [error,setError]=useState<string>();
  const refresh=useCallback(async(showLoading=true)=>{if(showLoading)setLoading(true);setError(undefined);try{setDocuments(newestFirst(await getDocuments(includeDeleted)))}catch(reason){setError(reason instanceof Error?reason.message:'No se pudieron cargar los documentos.')}finally{if(showLoading)setLoading(false)}},[includeDeleted]);

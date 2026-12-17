@@ -25,5 +25,5 @@ COPY --from=builder /build/backend/prisma ./prisma
 COPY backend/package.json backend/package-lock.json ./
 COPY src-tauri/vision/processor.py /app/vision/processor.py
 EXPOSE 4000
-HEALTHCHECK --interval=10s --timeout=5s --retries=12 CMD ["node","-e","fetch('http://127.0.0.1:4000/api/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
-CMD ["sh","-c","./node_modules/.bin/prisma migrate deploy && node dist/src/server.js"]
+HEALTHCHECK --interval=10s --timeout=5s --start-period=45s --retries=12 CMD ["node","-e","fetch('http://127.0.0.1:4000/api/health/ready').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+CMD ["sh","-c","./node_modules/.bin/prisma migrate status --schema prisma/schema.prisma && exec node dist/src/server.js"]

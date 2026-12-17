@@ -3,3 +3,4 @@
 @media(max-width:700px){.auditPage{padding:10px}.auditFilters>*{max-width:100%}.auditSummary{flex-wrap:wrap}.auditPagination{justify-content:center;flex-wrap:wrap;padding:8px}.auditDetailModal{width:100%;border-radius:0}}
 
 .auditPage .auditTableViewport{overflow-x:auto;overflow-y:visible;max-height:none}
+.auditPage .auditTableViewport{scrollbar-width:none;-ms-overflow-style:none}.auditPage .auditTableViewport::-webkit-scrollbar{display:none;width:0;height:0}

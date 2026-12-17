@@ -1,4 +1,4 @@
-param([switch]$NonInteractive)
+﻿param([switch]$NonInteractive)
 $ErrorActionPreference='Stop'
 $identity=[Security.Principal.WindowsIdentity]::GetCurrent()
 $principal=[Security.Principal.WindowsPrincipal]::new($identity)
@@ -8,8 +8,15 @@ $projectRoot=Split-Path -Parent $MyInvocation.MyCommand.Path
 $dockerEnv=Join-Path $projectRoot 'servidor-docker.env'
 $composeFile=Join-Path $projectRoot 'docker-compose.yml'
 if(-not (Get-Command docker.exe -ErrorAction SilentlyContinue)){throw 'Instala Docker Desktop antes de continuar.'}
-if(-not (docker info 2>$null)){throw 'Abre Docker Desktop y espera a que indique que el motor está ejecutándose.'}
-
+function Test-DockerEngine{& docker.exe info --format '{{.ServerVersion}}' 2>$null|Out-Null;return $LASTEXITCODE -eq 0}
+$dockerDesktop=@("$env:ProgramFiles\Docker\Docker\Docker Desktop.exe","$env:LOCALAPPDATA\Docker\Docker Desktop.exe")|Where-Object{Test-Path -LiteralPath $_}|Select-Object -First 1
+if(-not (Test-DockerEngine)){
+  if(-not $dockerDesktop){throw 'No se encontró Docker Desktop.'}
+  Start-Process -FilePath $dockerDesktop -WindowStyle Hidden
+  $ready=$false
+  for($attempt=1;$attempt -le 90;$attempt++){Start-Sleep -Seconds 2;if(Test-DockerEngine){$ready=$true;break}}
+  if(-not $ready){throw 'Docker Desktop no inició dentro del tiempo esperado.'}
+}
 function New-RandomSecret{
   $bytes=New-Object byte[] 32
   $rng=[Security.Cryptography.RandomNumberGenerator]::Create()
@@ -31,13 +38,7 @@ $firewall=Get-NetFirewallRule -DisplayName $firewallName -ErrorAction SilentlyCo
 if($firewall){Remove-NetFirewallRule -DisplayName $firewallName}
 New-NetFirewallRule -DisplayName $firewallName -Direction Inbound -Action Allow -Protocol TCP -LocalPort 4000 -Profile Private -RemoteAddress LocalSubnet | Out-Null
 
-$launcher=Join-Path $projectRoot 'iniciar-servidor-docker.ps1'
-$arguments="-NoProfile -NonInteractive -ExecutionPolicy Bypass -File `"$launcher`" -ProjectRoot `"$projectRoot`""
-$action=New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $arguments -WorkingDirectory $projectRoot
-$trigger=New-ScheduledTaskTrigger -AtLogOn -User $identity.Name
-$settings=New-ScheduledTaskSettingsSet -ExecutionTimeLimit (New-TimeSpan -Minutes 10) -RestartCount 5 -RestartInterval (New-TimeSpan -Minutes 1) -StartWhenAvailable
-$taskPrincipal=New-ScheduledTaskPrincipal -UserId $identity.Name -LogonType Interactive -RunLevel Highest
-Register-ScheduledTask -TaskName 'Boveda-NTZ Docker' -Action $action -Trigger $trigger -Settings $settings -Principal $taskPrincipal -Description 'PostgreSQL y API central de Bóveda en Docker' -Force | Out-Null
+. (Join-Path $projectRoot 'configurar-inicio-servidor.ps1') -ProjectRoot $projectRoot -NonInteractive
 
 $health=$null
 for($attempt=1;$attempt -le 120;$attempt++){

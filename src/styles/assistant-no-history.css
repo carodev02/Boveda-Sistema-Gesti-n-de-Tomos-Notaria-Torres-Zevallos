@@ -27,3 +27,54 @@
   .assistantLayout{grid-template-columns:1fr}.assistantHistory{display:flex;max-height:160px;overflow:auto}.assistantHistory .grounding{display:none}
   .assistantConversation{padding-left:20px;padding-right:20px}
 }
+
+/* Flujo de conversación: bienvenida solo antes de la primera consulta; el chat desplaza su propio contenido. */
+.assistantPage{height:calc(100vh - var(--topbar));height:calc(100dvh - var(--topbar));min-height:0;overflow:hidden!important;}
+.assistantLayout{min-height:0;}
+.assistantHistory{min-height:0;overflow-y:auto;scrollbar-width:none;}
+.assistantHistory::-webkit-scrollbar{display:none;width:0;}
+.assistantHistory .assistantBrand{flex:none;}
+.assistantHistory .assistantNewChat,.assistantHistory h3,.assistantHistory .historyEmpty{flex:none;}
+.assistantHistory>button{flex:none;align-items:center;}
+.assistantHistory>button:disabled{opacity:.55;cursor:default;}
+.assistantMain{min-height:0;overflow:hidden;}
+.assistantConversation{min-height:0;overflow:hidden;}
+.assistantConversation.hasConversation{padding-top:16px;}
+.assistantIntro{flex:none;margin:8px 0 0;}
+.assistantIntro h2{font-size:24px;margin:0;}
+.assistantIntro p{font-size:13px;line-height:1.55;}
+.assistantExampleLabel{flex:none;}
+.assistantExampleGrid{flex:none;}
+.assistantChatExchanges{width:100%;min-height:0;max-height:none;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;display:flex;flex-direction:column;scrollbar-width:none;scrollbar-color:transparent transparent;overscroll-behavior:contain;padding:0 8px;}
+.assistantChatExchanges::-webkit-scrollbar{display:none;width:0;height:0;}
+.assistantChatExchanges .assistantExchange{flex:none;overflow:visible;}
+.assistantChatExchanges .assistantState{flex:none;margin:10px auto;}
+.assistantAnswer{display:block;}
+.assistantAnswer>div{min-width:0;}
+.assistantComposer{flex:none;margin-top:12px;height:54px;}
+.assistantComposer input:disabled{opacity:.65;}
+.assistantComposer button{width:auto;min-width:82px;padding:0 16px;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;}
+.assistantWarning{flex:none;margin-top:8px;padding-top:0!important;}
+.assistantRequestError{align-self:flex-start;margin:12px auto;padding:10px 13px;border:1px solid #efc5bd;border-radius:10px;background:#fff5f2;color:#a33b2e;font-size:11px;}
+.assistantHistoryContextMenu{position:fixed;z-index:1000;width:178px;padding:5px;background:#fff;border:1px solid var(--border);border-radius:10px;box-shadow:0 10px 28px rgba(40,31,13,.2);}
+.assistantHistoryContextMenu button{width:100%;height:36px;padding:0 9px;border:0;border-radius:7px;background:#fff;color:var(--danger);display:flex;align-items:center;gap:8px;text-align:left;font-size:11px;}
+.assistantHistoryContextMenu button:hover{background:#fff1f0;}
+@media(max-width:900px){.assistantLayout{grid-template-columns:1fr;grid-template-rows:145px minmax(0,1fr);}.assistantHistory{max-height:none;}.assistantMain{min-height:0;}}
+
+/* Las respuestas extensas se presentan plegadas para mantener el chat legible. */
+.assistantExchange{max-width:920px;overflow:visible;}
+.assistantAnswer>div{width:100%;}
+.assistantResults{width:100%;max-width:920px;margin:14px auto 0;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+.assistantResults button{min-width:0;min-height:66px;padding:11px 12px;border-radius:11px;transition:background .15s,border-color .15s,transform .15s;}
+.assistantResults button:hover{transform:translateY(-1px);}
+.assistantResults button:focus-visible,.assistantMoreResults summary:focus-visible{outline:2px solid var(--gold);outline-offset:2px;}
+.assistantResults button div{flex:1;min-width:0;}
+.assistantResults b{font-size:10px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;white-space:normal;overflow:hidden;}
+.assistantResults span,.assistantResults small{font-size:9px;line-height:1.35;}
+.assistantMoreResults{width:100%;max-width:920px;margin:10px auto 0;border:1px solid var(--border);border-radius:11px;background:#fff;overflow:hidden;}
+.assistantMoreResults summary{padding:11px 13px;color:#8b6c1b;font-size:11px;font-weight:600;cursor:pointer;list-style:none;}
+.assistantMoreResults summary::-webkit-details-marker{display:none;}
+.assistantMoreResults summary:after{content:'+';float:right;color:var(--gold);font-size:15px;line-height:12px;}
+.assistantMoreResults[open] summary:after{content:'−';}
+.assistantMoreResults .assistantResults{margin:0;padding:0 12px 12px;}
+@media(max-width:640px){.assistantResults{grid-template-columns:minmax(0,1fr);}.assistantResults button{min-height:60px;}}
